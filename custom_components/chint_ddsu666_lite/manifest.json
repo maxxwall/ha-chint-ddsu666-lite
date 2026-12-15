@@ -1,0 +1,13 @@
+{
+  "domain": "chint_ddsu666_lite",
+  "name": "正泰 DDSU666 单相电子式电能表 (精简只读版)",
+  "codeowners": ["@maxxwall"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/maxxwall/ha-chint-ddsu666-lite",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/maxxwall/ha-chint-ddsu666-lite/issues",
+  "requirements": ["pymodbus>=3.5.0"],
+  "version": "1.0.0"
+}

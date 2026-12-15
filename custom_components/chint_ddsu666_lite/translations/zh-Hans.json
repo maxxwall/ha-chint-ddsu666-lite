@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "添加正泰 DDSU666 单相电能表 (精简版)",
+        "description": "请选择电表与 Home Assistant 的连接方式。",
+        "menu_options": {
+          "tcp": "Modbus TCP / 协议网关",
+          "serial_tcp": "串口服务器 (RTU over TCP)",
+          "serial": "本地串口 (RS485)"
+        }
+      },
+      "tcp": {
+        "title": "Modbus TCP 连接",
+        "description": "通过支持 Modbus TCP 的网关或串口服务器接入（网关侧设为 TCP Server，帧格式由网关转换为 Modbus TCP）。",
+        "data": {
+          "name": "设备名称",
+          "host": "网关 IP 地址",
+          "port": "网关端口 (默认 502)",
+          "slave": "电表从站地址 (1-247)"
+        }
+      },
+      "serial_tcp": {
+        "title": "串口服务器连接 (RTU over TCP)",
+        "description": "串口服务器把 RS485 字节原样透传到 TCP（网关需设为 TCP Server + 透明传输，不支持 RFC 2217）。波特率、校验位、停止位由网关自身决定（DDSU666 通常 9600/8/N/1），此处无需设置。",
+        "data": {
+          "name": "设备名称",
+          "host": "串口服务器 IP 地址",
+          "port": "串口服务器端口 (默认 502)",
+          "slave": "电表从站地址 (1-247)"
+        }
+      },
+      "serial": {
+        "title": "本地串口连接 (RS485)",
+        "description": "通过 Home Assistant 主机上的本地串口接入电表。请设置与电表一致的串口参数。",
+        "data": {
+          "name": "设备名称",
+          "device": "串口设备",
+          "baudrate": "波特率",
+          "parity": "校验位",
+          "stopbits": "停止位",
+          "slave": "电表从站地址 (1-247)"
+        }
+      },
+      "reconfigure": {
+        "title": "重新配置连接",
+        "description": "修改当前电表的连接设置。",
+        "data": {
+          "name": "设备名称",
+          "host": "主机地址",
+          "port": "端口",
+          "device": "串口设备",
+          "baudrate": "波特率",
+          "parity": "校验位",
+          "stopbits": "停止位",
+          "slave": "电表从站地址 (1-247)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接电表，请检查接线、地址、波特率与校验位。"
+    },
+    "abort": {
+      "already_configured": "该电表已配置。",
+      "unique_id_mismatch": "该连接对应的不是此电表，请检查连接设置。",
+      "reconfigure_successful": "连接设置已更新。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "修改电表配置",
+        "description": "纯只读版：仅可调整轮询间隔与请求超时。轮询过短（如低于 1000ms）可能导致网络拥堵或网关响应超时，请按实际情况设置。",
+        "data": {
+          "scan_interval_ms": "轮询间隔 (毫秒)",
+          "timeout": "请求超时 (秒)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 打包产物（源码才是仓库内容，zip 是发布附件）
+*.zip
+*.tar.gz
+
+# WorkBuddy 工作数据
+.workbuddy/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 测试缓存
+.pytest_cache/
+.mypy_cache/
+.coverage
